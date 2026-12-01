@@ -312,9 +312,9 @@ sec:function(step){
 q:function(step){
   var q=Q[step.id],v=st.a[step.id],h=top(step,S[step.s].n,true)+gauge(step)+'<div class="body"><h1 class="q">'+esc(q.t)+'</h1>';
   if(q.k==='pair'){
-    var lab=['Tout à fait la première phrase','Plutôt la première phrase','Plutôt la seconde phrase','Tout à fait la seconde phrase'],f=fmt(),side=v?(v<3?'a':'b'):'';
+    var lab=['Clairement la première phrase','Plutôt la première phrase','Plutôt la seconde phrase','Clairement la seconde phrase'],f=fmt(),side=v?(v<3?'a':'b'):'';
     if(f==='echelle'||f==='legende'){
-      var mot=['Tout à fait','Plutôt','Plutôt','Tout à fait'];
+      var mot=['Clairement','Plutôt','Plutôt','Clairement'];
       h+='<div class="pair'+(f==='legende'?' leg':'')+'" data-side="'+side+'"><div class="cols"><p class="side a">'+esc(q.a)+'</p><p class="side b">'+esc(q.b)+'</p></div><div class="scale" role="radiogroup" aria-label="Où te places-tu entre les deux phrases ?">';
       for(var i=1;i<=4;i++)h+='<button class="cell '+(i===1||i===4?'big':'sm')+'" role="radio" data-v="'+i+'" aria-checked="'+(v===i)+'" aria-label="'+lab[i-1]+'"><i></i>'+(f==='legende'?'<span>'+mot[i-1]+'</span>':'')+'</button>';
       h+='</div></div>';
@@ -323,7 +323,7 @@ q:function(step){
       function carte(sd,txt,vp,vt){
         var on=side===sd,r='<div class="dc'+(on?' sel':'')+'" data-side="'+sd+'">';
         r+=two?'<button class="dp" data-pick="'+sd+'" aria-expanded="'+on+'"><p>'+esc(txt)+'</p></button>':'<p>'+esc(txt)+'</p>';
-        r+='<div class="dr"'+(two&&!on?' hidden':'')+'><button role="radio" data-v="'+vp+'" aria-checked="'+(v===vp)+'" aria-label="'+lab[vp-1]+'">Plutôt</button><button role="radio" data-v="'+vt+'" aria-checked="'+(v===vt)+'" aria-label="'+lab[vt-1]+'">Tout à fait</button></div>';
+        r+='<div class="dr"'+(two&&!on?' hidden':'')+'><button role="radio" data-v="'+vp+'" aria-checked="'+(v===vp)+'" aria-label="'+lab[vp-1]+'">Plutôt</button><button role="radio" data-v="'+vt+'" aria-checked="'+(v===vt)+'" aria-label="'+lab[vt-1]+'">Clairement</button></div>';
         return r+'</div>';
       }
       h+='<div class="duo'+(two?' t2':'')+(side?' has':'')+'" role="radiogroup" aria-label="Laquelle des deux phrases te ressemble, et à quel point ?">'+carte('a',q.a,2,1)+carte('b',q.b,3,4)+'</div>';
@@ -376,7 +376,7 @@ card:function(step){
 fb:function(step){
   function seg(k,o){var h='<div class="seg" role="radiogroup" data-k="'+k+'">';o.forEach(function(x){h+='<button role="radio" aria-checked="'+(st.fb[k]===x)+'" data-v="'+esc(x)+'"><span>'+esc(x)+'</span><i></i></button>'});return h+'</div>'}
   return top(step,'',false)+'<div class="body"><div class="tag" style="margin-top:8px">Test — trois questions</div>'+
-  '<p class="fbq">Les deux cartes, avec « Plutôt » et « Tout à fait » : tu as su tout de suite comment répondre ?</p>'+seg('format',['Oui, tout de suite','Après une ou deux questions','Pas vraiment'])+
+  '<p class="fbq">Les deux cartes, avec « Plutôt » et « Clairement » : tu as su tout de suite comment répondre ?</p>'+seg('format',['Oui, tout de suite','Après une ou deux questions','Pas vraiment'])+
   '<p class="fbq">La durée t\'a paru…</p>'+seg('duree',['Courte','Juste','Longue'])+
   '<p class="fbq">Une question où tu as buté, ou une remarque ? (facultatif)</p>'+
   '<textarea rows="2" maxlength="500" aria-label="Remarque" placeholder="…">'+esc(st.fb.note||'')+'</textarea>'+
