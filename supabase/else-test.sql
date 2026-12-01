@@ -27,7 +27,8 @@ create policy "ajout anonyme" on public.test_events
 
 -- 3. Une vue pour lire les résultats : une ligne par parcours, le dernier envoi reçu.
 --    Visible de toi seul, dans le tableau de bord (Table Editor > test_resume).
-create or replace view public.test_resume
+drop view if exists public.test_resume;
+create view public.test_resume
 with (security_invoker = true) as
 select distinct on (run_id)
   run_id,
@@ -36,7 +37,8 @@ select distinct on (run_id)
   step                                                  as dernier_ecran,
   round((payload->>'actif_ms')::numeric / 60000, 1)     as minutes,
   (payload->>'retours')::int                            as retours_en_arriere,
-  payload->'fb'->>'format'                              as format_compris,
+  payload->'fb'->>'ecrit'                               as reponses_ecrites,
+  payload->'fb'->>'arret'                               as envie_d_arreter,
   payload->'fb'->>'duree'                               as duree_ressentie,
   payload->'fb'->>'note'                                as remarque,
   (payload->>'ecran')::int                              as largeur_ecran,

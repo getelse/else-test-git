@@ -375,8 +375,9 @@ card:function(step){
 },
 fb:function(step){
   function seg(k,o){var h='<div class="seg" role="radiogroup" data-k="'+k+'">';o.forEach(function(x){h+='<button role="radio" aria-checked="'+(st.fb[k]===x)+'" data-v="'+esc(x)+'"><span>'+esc(x)+'</span><i></i></button>'});return h+'</div>'}
-  return top(step,'',false)+'<div class="body"><div class="tag" style="margin-top:8px">Test — trois questions</div>'+
-  '<p class="fbq">Les deux cartes, avec « Plutôt » et « Clairement » : tu as su tout de suite comment répondre ?</p>'+seg('format',['Oui, tout de suite','Après une ou deux questions','Pas vraiment'])+
+  return top(step,'',false)+'<div class="body"><div class="tag" style="margin-top:8px">Test — quatre questions</div>'+
+  '<p class="fbq">Les phrases à compléter : tu as écrit…</p>'+seg('ecrit',['Ce qui me venait vraiment','Ce qui passait bien','Le minimum pour avancer'])+
+  '<p class="fbq">As-tu eu envie d\'arrêter en cours de route ?</p>'+seg('arret',['Non','Oui, un moment','Oui, plusieurs fois'])+
   '<p class="fbq">La durée t\'a paru…</p>'+seg('duree',['Courte','Juste','Longue'])+
   '<p class="fbq">Une question où tu as buté, ou une remarque ? (facultatif)</p>'+
   '<textarea rows="2" maxlength="500" aria-label="Remarque" placeholder="…">'+esc(st.fb.note||'')+'</textarea>'+
@@ -502,7 +503,7 @@ function report(){
     'Format des choix : '+FNOM[fmt()],
     'Réponses écrites : '+ans+' sur 10, passées : '+sk+' | retours en arrière : '+st.back,
     'Sections : '+secs.join(' ; '),'Détail (p = position 1 à 4, c = caractères) :'].concat(L).concat([
-    'Format compris : '+(st.fb.format||'—'),'Durée ressentie : '+(st.fb.duree||'—'),'Remarque : '+(st.fb.note||'—'),'Écran : '+w+' px']).join('\n');
+    'Réponses écrites : '+(st.fb.ecrit||'—'),'Envie d\'arrêter : '+(st.fb.arret||'—'),'Durée ressentie : '+(st.fb.duree||'—'),'Remarque : '+(st.fb.note||'—'),'Écran : '+w+' px']).join('\n');
   return{active:active,text:text};
 }
 window.__else={state:function(){return st},steps:steps,report:report,setFmt:setFmt,FMT:FMT};
