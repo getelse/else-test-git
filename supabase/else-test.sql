@@ -35,6 +35,8 @@ select distinct on (run_id)
   created_at                                            as dernier_envoi,
   (kind = 'done')                                       as termine,
   step                                                  as dernier_ecran,
+  payload->'profil'->>'genre'                           as genre,
+  payload->'profil'->>'apps'                            as applications,
   round((payload->>'actif_ms')::numeric / 60000, 1)     as minutes,
   (payload->>'retours')::int                            as retours_en_arriere,
   payload->'fb'->>'ecrit'                               as reponses_ecrites,
