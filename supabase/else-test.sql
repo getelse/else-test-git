@@ -44,8 +44,22 @@ select distinct on (run_id)
   payload->'fb'->>'duree'                               as duree_ressentie,
   payload->'fb'->>'note'                                as remarque,
   (payload->>'ecran')::int                              as largeur_ecran,
-  payload->>'resume'                                    as resume
+  payload->>'resume'                                    as resume,
+  coalesce((payload->>'vague')::int, 1)                 as vague,     -- 1 : première salve ; 2 : seconde salve (textes collectés)
+  payload->'fb'->>'bout'                                as irait_au_bout,
+  payload->'fb'->>'pese'                                as a_le_plus_pese,
+  payload->'fb'->>'choix'                               as choix_deux_phrases,
+  payload->'fb'->>'glisse'                              as reponse_glissee,
+  payload->'fb'->>'dix'                                 as dix_phrases,
+  payload->'court'                                      as coup_de_pouce
 from public.test_events
 order by run_id, created_at desc;
 
 revoke all on public.test_resume from anon, authenticated;
+
+-- 4. Seconde salve : supprimer les textes des réponses écrites, 30 jours après la fin de la salve.
+--    Les longueurs (c) et tout le reste sont conservés.
+-- update public.test_events e
+--    set payload = jsonb_set(e.payload, '{ecrits}',
+--          coalesce((select jsonb_object_agg(k, v - 'txt') from jsonb_each(e.payload->'ecrits') as x(k, v)), '{}'::jsonb))
+--  where e.payload->>'vague' = '2' and e.payload ? 'ecrits';

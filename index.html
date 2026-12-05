@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#11142B;--ink2:#555972;--line:rgba(17,20,43,.14);--soft:#EFEFF1;--pri:#2247FF;--onpri:#FFFFFF;--tint:#E5EAFF;--bs:#C2334F;--bst:#A62B43;--out:#E6E6E9}
+:root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#11142B;--ink2:#555972;--line:rgba(17,20,43,.14);--soft:#EFEFF1;--pri:#11142B;--onpri:#FFFFFF;--tint:#11142B;--menthe:#A4F6CA;--bs:#C2334F;--bst:#A62B43;--out:#E6E6E9}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--out);transition:background .3s}
 body{font-family:'Outfit',system-ui,sans-serif;font-weight:400;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -25,8 +25,8 @@ button:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
 .lab{text-align:center;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 .lab.bs{color:var(--bst)}
 .gauge{display:flex;gap:5px;margin-top:6px}
-.gauge i{flex:1;height:5px;border-radius:3px;background:var(--line);position:relative;display:block;overflow:hidden}
-.gauge i b{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--pri);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.gauge i{flex:1;height:5px;border-radius:3px;background:var(--ink);position:relative;display:block;overflow:hidden}
+.gauge i b{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--menthe);transition:width .45s cubic-bezier(.2,.8,.2,1)}
 .body{flex:1;display:flex;flex-direction:column;animation:in .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes in{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.body{animation:none}.gauge i b{transition:none}}
@@ -104,8 +104,8 @@ button:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 12px}
 .chip{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:500;padding:11px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;transition:background .15s,color .15s,border-color .15s,opacity .15s}
 .chip svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--ink2)}
-.chip[aria-pressed="true"]{background:var(--tint);border-color:var(--pri);color:var(--pri)}
-.chip[aria-pressed="true"] svg{color:var(--pri)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed="true"] svg{color:#fff}
 .chip[disabled]{opacity:.35;cursor:default}
 /* phrase à compléter */
 .stem{font-size:27px;line-height:1.18}
@@ -116,6 +116,7 @@ textarea::placeholder{color:var(--ink2);opacity:.55}
 .cnt{font-weight:600;color:var(--ink)}
 .links{display:flex;justify-content:space-between;margin:4px 0 8px}
 .hint{font-size:17px;font-weight:500;line-height:1.4;margin:0 0 8px;padding:14px 16px;background:var(--soft);border-radius:14px}
+.hint[data-h="court"]{margin:12px 0 0}
 .fld{display:block;margin-top:26px}
 .fld span{display:block;font-size:15px;font-weight:500;color:var(--ink2);margin-bottom:8px}
 .fld input{width:100%;height:56px;padding:0 16px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;font:inherit;font-size:20px;color:var(--ink);outline:none}
@@ -128,9 +129,9 @@ textarea::placeholder{color:var(--ink2);opacity:.55}
 .tag{align-self:flex-start;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--pri);color:var(--onpri);border-radius:999px;padding:7px 12px;margin-top:26px}
 .fbq{font-size:18px;font-weight:600;line-height:1.3;margin:22px 0 10px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg button{text-align:left;font-size:16px;font-weight:500;padding:10px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px}
+.seg button{text-align:left;font-size:16px;font-weight:500;min-height:44px;padding:10px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:999px}
 .seg button i{display:none}
-.seg button[aria-checked="true"]{background:var(--tint);border-color:var(--pri);color:var(--pri)}
+.seg button[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .num{font-weight:600;font-size:60px;line-height:1;letter-spacing:-.03em;margin:22px 0 0}
 .res{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.5;min-height:170px;border-radius:14px;padding:12px;margin-top:16px}
 </style>
@@ -165,11 +166,11 @@ F20:P('Ce qui se passe dans le monde.','Je le suis de près.','Je m\'en tiens à
 F21:{k:'multi',t:'Une vie réussie, c\'est d\'abord…',sub:'Choisis-en 3.',min:3,max:3,o:['Une famille','Des amis sur qui compter','Un métier qui a du sens','Réussir ce que j\'entreprends','Du temps à moi','Voir le monde','Créer quelque chose','Une vie simple','Être utile aux autres']}
 };
 var E={
-E1:'Le dimanche matin, avant que la journée commence vraiment, je…',
-E2:'Quand une journée s\'est vraiment bien passée, le soir je…',
+E1:'Je ne commence jamais mon dimanche sans…',
+E2:'Une très bonne journée, je la fête…',
 E3:'Dans ma semaine, il y a un moment auquel je tiens. C\'est…',
 E4:'Le plat que je réussis à tous les coups, c\'est…',
-E5:'Je peux parler pendant des heures de…',
+E5:'La dernière fois que j\'ai parlé trop longtemps, j\'expliquais…',
 E6:'La dernière chose que j\'ai apprise et que j\'ai eu envie de raconter, c\'était…',
 E7:'En ce moment, ce qui m\'intrigue, c\'est…',
 E8:'La chanson que je remets sans me lasser en ce moment, c\'est…',
@@ -182,7 +183,7 @@ E14:'Ce qu\'il faut savoir sur ma façon d\'aimer, c\'est…',
 E15:'Un endroit où je retournerais demain, c\'est…',
 E16:'Dans ma ville, l\'endroit où j\'emmène les gens que j\'aime, c\'est…',
 E17:'Le voyage que je raconte encore, c\'est…',
-E18:'Dans ma cuisine, il y a toujours un truc que les autres trouvent bizarre ou inutile. C\'est…',
+E18:'Même quand mon frigo est vide, il reste toujours…',
 E19:'Un petit plaisir que je n\'avoue pas forcément, mais qui marche à tous les coups, c\'est…',
 E20:'Un détail auquel je fais attention chez les gens, et que la plupart ne remarquent pas, c\'est…',
 E21:'Ma dernière recherche un peu étrange sur mon téléphone, c\'était…',
@@ -206,24 +207,25 @@ S.forEach(function(s,si){
 steps.push({t:'recap',id:'recap'},{t:'done',id:'done'},{t:'fb',id:'fb'},{t:'res',id:'res'});
 var IDX={};steps.forEach(function(s,i){IDX[s.id]=i});
 
-var KEY='else-maquette-q3';
+var KEY='else-maquette-q4',VAGUE=2;
 function uid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}
-function fresh(){return{v:2,i:0,a:{},sl:{},dr:{},t:{},back:0,chg:{},hint:false,fb:{},pro:{},rev:null,run:uid(),sn:{},ok:false}}
+function fresh(){return{v:3,i:0,a:{},sl:{},dr:{},t:{},back:0,chg:{},hint:false,court:null,fb:{},pro:{},rev:null,run:uid(),sn:{},ok:false}}
 var st=fresh();
-try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.v===2&&steps[o.i])st=o}}catch(e){}
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.v===3&&steps[o.i])st=o}}catch(e){}
 if(!st.run){st.run=uid();st.sn={};st.ok=false}
 if(!st.pro)st.pro={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-/* envoi automatique des résultats du test : temps, positions, nombres de caractères. Jamais les textes écrits ni le prénom. */
+/* envoi automatique des résultats du test (seconde salve) : temps, positions et réponses écrites validées, sans nom.
+   Annoncé sur le premier écran. Un brouillon non validé ne part jamais. */
 var SB={u:'https://okioepsplaybrowagyyq.supabase.co/rest/v1/test_events',k:'sb_publishable_nolLClK6kIKu8xkr902B2g_lwXlKbpp'};
 function send(kind){
   try{
     var step=steps[st.i],key=kind+':'+step.id;
     if(kind!=='done'){if(st.sn[key])return;st.sn[key]=1}
     var r=report(),sl={};
-    Object.keys(st.sl).forEach(function(k){var o=st.sl[k];sl[k]={p:o.p,st:o.st||null,c:o.st==='a'?(st.dr[o.p]||'').trim().length:0,chg:st.chg[k]||0}});
-    var body={run_id:st.run,kind:kind,step:String(step.id).slice(0,20),payload:{v:2,format:'cartes',i:st.i,n:steps.length,actif_ms:r.active,t:st.t,a:st.a,ecrits:sl,retours:st.back,fb:st.fb,profil:st.pro,ecran:(window.innerWidth||0),resume:r.text}};
+    Object.keys(st.sl).forEach(function(k){var o=st.sl[k];var txt=o.st==='a'?(st.dr[o.p]||'').trim():'';sl[k]={p:o.p,st:o.st||null,c:txt.length,chg:st.chg[k]||0};if(txt)sl[k].txt=txt});
+    var body={run_id:st.run,kind:kind,step:String(step.id).slice(0,20),payload:{v:3,vague:VAGUE,format:'cartes',court:st.court,i:st.i,n:steps.length,actif_ms:r.active,t:st.t,a:st.a,ecrits:sl,retours:st.back,fb:st.fb,profil:st.pro,ecran:(window.innerWidth||0),resume:r.text}};
     fetch(SB.u,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':SB.k,'Prefer':'return=minimal'},body:JSON.stringify(body)})
       .then(function(x){if(x.ok&&kind==='done'&&!st.ok){st.ok=true;save();if(steps[st.i].t==='res')render()}}).catch(function(){});
   }catch(e){}
@@ -240,7 +242,7 @@ function slot(step){var s=st.sl[step.id];if(!s){s=st.sl[step.id]={p:S[step.s].sl
 function skipped(){return steps.map(function(s,i){return i}).filter(function(i){var s=steps[i];return s.t==='w'&&st.sl[s.id]&&st.sl[s.id].st==='s'})}
 function go(n){add();st.i=n;save();render();
   var t=steps[n].t;
-  if(t==='open')send('start');else if(t==='sec'||t==='recap'||t==='done'||t==='card'||t==='fb')send('progress');else if(t==='res')send('done');
+  if(t==='open')send('start');else if(t==='res')send('done');else if(t!=='test')send('progress');   /* un signal à chaque écran : on sait où un parcours s'arrête */
 }
 function next(){
   if(st.rev!==null){if(st.rev.length){go(st.rev.shift())}else{st.rev=null;go(IDX.done)}return}
@@ -269,7 +271,7 @@ var FMT=['cartes','legende','temps','echelle'],FNOM={cartes:'Deux cartes',legend
 function fmt(){return 'cartes'}
 var toast=document.createElement('div');toast.className='toast';document.body.appendChild(toast);var tt;
 function setFmt(f,say){st.fmt=f;save();render();if(say){toast.textContent=FNOM[f];toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1300)}}
-var lock=false;
+var lock=false,COURT=15;
 function render(){
   lock=false;
   var step=steps[st.i],h='',f=RENDER[step.t];
@@ -287,16 +289,16 @@ var RENDER={
 test:function(step){
   function seg(k,o){var h='<div class="seg" role="radiogroup" data-k="'+k+'">';o.forEach(function(x){h+='<button role="radio" aria-checked="'+(st.pro[k]===x)+'" data-v="'+esc(x)+'"><span>'+esc(x)+'</span></button>'});return h+'</div>'}
   return top(step,'',false)+'<div class="body"><div class="wm">Else</div><div class="tag">Maquette de test</div>'+
-  '<h1 class="q">Merci de tester le questionnaire.</h1>'+
-  '<p class="p">Réponds comme si tu t\'inscrivais vraiment.</p>'+
-  '<p class="p m">Tes temps et tes choix sont envoyés automatiquement, sans ton nom. Jamais ce que tu écris, sauf la remarque que tu peux laisser à la fin.</p>'+
+  '<h1 class="q">Merci pour ton aide.</h1>'+
+  '<p class="p">Tu vas tester le questionnaire d\'Else. L\'idéal : répondre comme si tu t\'inscrivais vraiment.</p>'+
+  '<p class="p m">Tes réponses sont envoyées automatiquement, sans ton nom.</p>'+
   '<p class="fbq">Tu es…</p>'+seg('genre',['Une femme','Un homme'])+
   '<p class="fbq">Les applications de rencontres…</p>'+seg('apps',['J\'en utilise','J\'en ai utilisé','Jamais'])+
   '<div class="spacer"></div><button class="btn" data-act="next"'+(st.pro.genre&&st.pro.apps?'':' disabled')+'>Voir la maquette</button></div>';
 },
 open:function(step){
   return top(step,'Questionnaire',true)+gauge(step)+'<div class="body">'+
-  '<h1 class="q" style="font-size:42px">Environ 15 minutes.</h1>'+
+  '<h1 class="q" style="font-size:42px">10 minutes.</h1>'+
   '<div class="rows">'+
   '<div class="row"><b>Tu t\'arrêtes quand tu veux.</b><span>On reprend où tu en étais.</span></div>'+
   '<div class="row"><b>Tes réponses servent à te présenter.</b><span>Else s\'appuie dessus pour choisir qui te faire rencontrer, et pour donner à l\'autre de quoi engager la conversation.</span></div></div>'+
@@ -347,7 +349,8 @@ w:function(step){
   '<h1 class="q stem">'+esc(E[sl.p])+'</h1>'+
   '<textarea rows="3" maxlength="'+s.max+'" aria-label="Ta réponse" placeholder="…">'+esc(txt)+'</textarea>'+
   '<div class="meta"><span>'+(step.k===0?'Ta réponse peut devenir un détail glissé à la personne que tu découvriras.':'')+'</span><span class="cnt"></span></div>'+
-  '<div class="spacer"></div><p class="hint" hidden>Ces réponses donnent à l\'autre de quoi t\'aborder.</p>'+
+  '<p class="hint" data-h="court" hidden>Un détail de plus ? C\'est lui qui donne envie de t\'écrire.</p>'+
+  '<div class="spacer"></div><p class="hint" data-h="passer" hidden>Ces réponses donnent à l\'autre de quoi t\'aborder.</p>'+
   '<div class="links"><button class="lnk" data-act="chg"><span>Changer de question</span></button>'+
   (canSkip(step)?'<button class="lnk" data-act="skip"><span>Passer</span></button>':'<span></span>')+'</div>'+
   '<button class="btn" data-act="ok" disabled>Continuer</button></div>';
@@ -375,10 +378,12 @@ card:function(step){
 },
 fb:function(step){
   function seg(k,o){var h='<div class="seg" role="radiogroup" data-k="'+k+'">';o.forEach(function(x){h+='<button role="radio" aria-checked="'+(st.fb[k]===x)+'" data-v="'+esc(x)+'"><span>'+esc(x)+'</span><i></i></button>'});return h+'</div>'}
-  return top(step,'',false)+'<div class="body"><div class="tag" style="margin-top:8px">Test — quatre questions</div>'+
-  '<p class="fbq">Les phrases à compléter : tu as écrit…</p>'+seg('ecrit',['Ce qui me venait vraiment','Ce qui passait bien','Le minimum pour avancer'])+
-  '<p class="fbq">As-tu eu envie d\'arrêter en cours de route ?</p>'+seg('arret',['Non','Oui, un moment','Oui, plusieurs fois'])+
-  '<p class="fbq">La durée t\'a paru…</p>'+seg('duree',['Courte','Juste','Longue'])+
+  return top(step,'',false)+'<div class="body"><div class="tag" style="margin-top:8px">Test — cinq questions</div>'+
+  '<p class="fbq">Si c\'était une vraie inscription, tu irais au bout ?</p>'+seg('bout',['Oui, d\'une traite','Oui, en plusieurs fois','Non'])+
+  '<p class="fbq">Ce qui t\'a le plus pesé.</p>'+seg('pese',['Rien','Le nombre de choix','Les phrases à compléter','Des questions trop personnelles'])+
+  '<p class="fbq">Les choix entre deux phrases.</p>'+seg('choix',['Je me retrouvais toujours dans l\'une des deux','Parfois, aucune ne me correspondait','Parfois, j\'aurais voulu nuancer'])+
+  '<p class="fbq">Savoir qu\'une réponse peut être glissée à l\'autre…</p>'+seg('glisse',['…m\'a fait écrire plus','…n\'a rien changé','…m\'a fait écrire moins'])+
+  '<p class="fbq">Dix phrases à compléter, c\'est…</p>'+seg('dix',['Trop','Bien','J\'en aurais fait d\'autres'])+
   '<p class="fbq">Une question où tu as buté, ou une remarque ? (facultatif)</p>'+
   '<textarea rows="2" maxlength="500" aria-label="Remarque" placeholder="…">'+esc(st.fb.note||'')+'</textarea>'+
   '<div class="spacer"></div><button class="btn" data-act="next">Voir mon résumé</button></div>';
@@ -389,7 +394,7 @@ res:function(step){
   '<div class="num">'+esc(mmss(r.active))+'</div><p class="sub">Temps passé dans le questionnaire.</p>'+
   '<textarea class="res" readonly aria-label="Résumé du test">'+esc(r.text)+'</textarea>'+
   (st.ok?'<p class="p m">Ton résumé a été envoyé. Tu n\'as rien d\'autre à faire. Merci.</p><div class="spacer"></div>'
-         :'<p class="p m">Copie ce résumé et envoie-le à la personne qui t\'a invité. Il ne contient aucun de tes textes.</p><div class="spacer"></div><button class="btn" data-act="copy">Copier le résumé</button>')+
+         :'<p class="p m">Copie ce résumé et envoie-le à la personne qui t\'a invité.</p><div class="spacer"></div><button class="btn" data-act="copy">Copier le résumé</button>')+
   '<button class="btn ghost" data-act="reset">Recommencer</button></div>';
 }
 };
@@ -449,12 +454,16 @@ q:function(step){
   }});
 },
 w:function(step){
-  var s=S[step.s],sl=slot(step),ta=app.querySelector('textarea'),ok=app.querySelector('[data-act="ok"]'),cnt=app.querySelector('.cnt'),hint=app.querySelector('.hint'),tm;
+  var s=S[step.s],sl=slot(step),ta=app.querySelector('textarea'),ok=app.querySelector('[data-act="ok"]'),cnt=app.querySelector('.cnt'),hint=app.querySelector('.hint[data-h="passer"]'),court=app.querySelector('.hint[data-h="court"]'),tm;
   function upd(){var n=ta.value.trim().length;ok.disabled=n<3;var left=s.max-ta.value.length;cnt.textContent=left<=30?String(left):''}
   function keep(){st.dr[sl.p]=ta.value}
   ta.oninput=function(){keep();upd();clearTimeout(tm);tm=setTimeout(save,400)};
   upd();
-  ok.onclick=function(){if(ta.value.trim().length<3)return;keep();sl.st='a';next()};
+  ok.onclick=function(){
+    var n=ta.value.trim().length;if(n<3)return;
+    if(n<COURT&&!st.court){st.court={id:step.id,p:sl.p,avant:n,apres:null};keep();save();court.hidden=false;try{ta.focus()}catch(e){}return}
+    if(st.court&&st.court.id===step.id&&st.court.apres===null)st.court.apres=n;
+    keep();sl.st='a';next()};
   app.querySelector('[data-act="chg"]').onclick=function(){
     keep();
     var used=steps.filter(function(x){return x.t==='w'&&x.s===step.s&&x!==step}).map(function(x){return slot(x).p});
@@ -504,11 +513,11 @@ function report(){
   });
   var ans=0,sk=0;Object.keys(st.sl).forEach(function(k){if(st.sl[k].st==='a')ans++;if(st.sl[k].st==='s')sk++});
   var w=0;try{w=window.innerWidth}catch(e){}
-  var text=['ELSE — test du questionnaire v2','Temps dans le questionnaire : '+mmss(active)+' (écran d\'ouverture : '+sec(st.t.open)+')',
+  var text=['ELSE — test du questionnaire v2, salve '+VAGUE,'Temps dans le questionnaire : '+mmss(active)+' (écran d\'ouverture : '+sec(st.t.open)+')',
     'Format des choix : '+FNOM[fmt()],
     'Réponses écrites : '+ans+' sur 10, passées : '+sk+' | retours en arrière : '+st.back,
     'Sections : '+secs.join(' ; '),'Détail (p = position 1 à 4, c = caractères) :'].concat(L).concat([
-    'Profil : '+(st.pro.genre||'—')+' | applications : '+(st.pro.apps||'—'),'Réponses écrites : '+(st.fb.ecrit||'—'),'Envie d\'arrêter : '+(st.fb.arret||'—'),'Durée ressentie : '+(st.fb.duree||'—'),'Remarque : '+(st.fb.note||'—'),'Écran : '+w+' px']).join('\n');
+    'Profil : '+(st.pro.genre||'—')+' | applications : '+(st.pro.apps||'—'),'Irait au bout : '+(st.fb.bout||'—'),'A le plus pesé : '+(st.fb.pese||'—'),'Choix entre deux phrases : '+(st.fb.choix||'—'),'Réponse glissée à l\'autre : '+(st.fb.glisse||'—'),'Dix phrases : '+(st.fb.dix||'—'),'Coup de pouce : '+(st.court?st.court.id+' ('+st.court.avant+'c → '+(st.court.apres===null?'—':st.court.apres+'c')+')':'non affiché'),'Remarque : '+(st.fb.note||'—'),'Écran : '+w+' px']).join('\n');
   return{active:active,text:text};
 }
 window.__else={state:function(){return st},steps:steps,report:report,setFmt:setFmt,FMT:FMT};

@@ -5,4 +5,6 @@ Page statique servie par GitHub Pages.
 - `index.html` : la maquette cliquable du questionnaire (version 2).
 - `supabase/else-test.sql` : la table qui reçoit les résultats du test (ajout seul, aucune lecture publique).
 
-La page envoie des temps, des positions et des nombres de caractères. Jamais les textes écrits ni le prénom.
+Première salve (jusqu'au 05/12/2026) : la page envoyait des temps, des positions et des nombres de caractères, jamais les textes.
+
+Seconde salve : la page envoie, à chaque écran, les temps, les positions et les réponses écrites validées, sans nom. C'est annoncé sur le premier écran. Un brouillon non validé ne part jamais. Les textes sont supprimés 30 jours après la fin de la salve (requête en bas de `supabase/else-test.sql`).
