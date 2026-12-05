@@ -3,7 +3,7 @@
 Page statique servie par GitHub Pages.
 
 - `index.html` : la maquette cliquable du questionnaire (version 2).
-- `supabase/else-test.sql` : la table qui reçoit les résultats du test (ajout seul, aucune lecture publique).
+- `supabase/else-test.sql` : les tables qui reçoivent les résultats du test, une par salve (ajout seul, aucune lecture publique).
 
 Première salve (jusqu'au 05/12/2026) : la page envoyait des temps, des positions et des nombres de caractères, jamais les textes.
 

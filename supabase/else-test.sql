@@ -44,22 +44,63 @@ select distinct on (run_id)
   payload->'fb'->>'duree'                               as duree_ressentie,
   payload->'fb'->>'note'                                as remarque,
   (payload->>'ecran')::int                              as largeur_ecran,
-  payload->>'resume'                                    as resume,
-  coalesce((payload->>'vague')::int, 1)                 as vague,     -- 1 : première salve ; 2 : seconde salve (textes collectés)
-  payload->'fb'->>'bout'                                as irait_au_bout,
-  payload->'fb'->>'pese'                                as a_le_plus_pese,
-  payload->'fb'->>'choix'                               as choix_deux_phrases,
-  payload->'fb'->>'glisse'                              as reponse_glissee,
-  payload->'fb'->>'dix'                                 as dix_phrases,
-  payload->'court'                                      as coup_de_pouce
+  payload->>'resume'                                    as resume
 from public.test_events
 order by run_id, created_at desc;
 
 revoke all on public.test_resume from anon, authenticated;
 
--- 4. Seconde salve : supprimer les textes des réponses écrites, 30 jours après la fin de la salve.
+-- 4. Seconde salve (à partir du 05/12/2026) : une table à part, même forme, mêmes droits.
+--    Les réponses écrites validées y arrivent avec leur texte (payload->'ecrits'->…->>'txt'), sans nom.
+create table if not exists public.test_events_2 (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz not null default now(),
+  run_id      uuid not null,
+  kind        text not null check (kind in ('start','progress','done')),
+  step        text not null check (char_length(step) <= 20),
+  payload     jsonb not null check (pg_column_size(payload) < 30000)
+);
+create index if not exists test_events_2_run_idx on public.test_events_2 (run_id, created_at);
+
+alter table public.test_events_2 enable row level security;
+revoke all on public.test_events_2 from anon, authenticated;
+grant insert on public.test_events_2 to anon;
+
+drop policy if exists "ajout anonyme" on public.test_events_2;
+create policy "ajout anonyme" on public.test_events_2
+  for insert to anon
+  with check (true);
+
+drop view if exists public.test_resume_2;
+create view public.test_resume_2
+with (security_invoker = true) as
+select distinct on (run_id)
+  run_id,
+  created_at                                            as dernier_envoi,
+  (kind = 'done')                                       as termine,
+  step                                                  as dernier_ecran,
+  payload->'profil'->>'genre'                           as genre,
+  payload->'profil'->>'apps'                            as applications,
+  round((payload->>'actif_ms')::numeric / 60000, 1)     as minutes,
+  (payload->>'retours')::int                            as retours_en_arriere,
+  payload->'fb'->>'bout'                                as irait_au_bout,
+  payload->'fb'->>'pese'                                as a_le_plus_pese,
+  payload->'fb'->>'choix'                               as choix_deux_phrases,
+  payload->'fb'->>'glisse'                              as reponse_glissee,
+  payload->'fb'->>'dix'                                 as dix_phrases,
+  payload->'fb'->>'note'                                as remarque,
+  payload->'court'                                      as coup_de_pouce,
+  payload->'ecrits'                                     as ecrits,
+  (payload->>'ecran')::int                              as largeur_ecran,
+  payload->>'resume'                                    as resume
+from public.test_events_2
+order by run_id, created_at desc;
+
+revoke all on public.test_resume_2 from anon, authenticated;
+
+-- 5. Supprimer les textes des réponses écrites, 30 jours après la fin de la seconde salve.
 --    Les longueurs (c) et tout le reste sont conservés.
--- update public.test_events e
+-- update public.test_events_2 e
 --    set payload = jsonb_set(e.payload, '{ecrits}',
 --          coalesce((select jsonb_object_agg(k, v - 'txt') from jsonb_each(e.payload->'ecrits') as x(k, v)), '{}'::jsonb))
---  where e.payload->>'vague' = '2' and e.payload ? 'ecrits';
+--  where e.payload ? 'ecrits';

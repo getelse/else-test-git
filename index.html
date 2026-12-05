@@ -218,7 +218,7 @@ if(!st.pro)st.pro={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 /* envoi automatique des résultats du test (seconde salve) : temps, positions et réponses écrites validées, sans nom.
    Annoncé sur le premier écran. Un brouillon non validé ne part jamais. */
-var SB={u:'https://okioepsplaybrowagyyq.supabase.co/rest/v1/test_events',k:'sb_publishable_nolLClK6kIKu8xkr902B2g_lwXlKbpp'};
+var SB={u:'https://okioepsplaybrowagyyq.supabase.co/rest/v1/test_events_2',k:'sb_publishable_nolLClK6kIKu8xkr902B2g_lwXlKbpp'};
 function send(kind){
   try{
     var step=steps[st.i],key=kind+':'+step.id;
