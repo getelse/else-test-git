@@ -216,20 +216,8 @@ try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.v===
 if(!st.run){st.run=uid();st.sn={};st.ok=false}
 if(!st.pro)st.pro={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-/* envoi automatique des résultats du test (seconde salve) : temps, positions et réponses écrites validées, sans nom.
-   Annoncé sur le premier écran. Un brouillon non validé ne part jamais. */
-var SB={u:'https://okioepsplaybrowagyyq.supabase.co/rest/v1/test_events_2',k:'sb_publishable_nolLClK6kIKu8xkr902B2g_lwXlKbpp'};
-function send(kind){
-  try{
-    var step=steps[st.i],key=kind+':'+step.id;
-    if(kind!=='done'){if(st.sn[key])return;st.sn[key]=1}
-    var r=report(),sl={};
-    Object.keys(st.sl).forEach(function(k){var o=st.sl[k];var txt=o.st==='a'?(st.dr[o.p]||'').trim():'';sl[k]={p:o.p,st:o.st||null,c:txt.length,chg:st.chg[k]||0};if(txt)sl[k].txt=txt});
-    var body={run_id:st.run,kind:kind,step:String(step.id).slice(0,20),payload:{v:3,vague:VAGUE,format:'cartes',court:st.court,i:st.i,n:steps.length,actif_ms:r.active,t:st.t,a:st.a,ecrits:sl,retours:st.back,fb:st.fb,profil:st.pro,ecran:(window.innerWidth||0),resume:r.text}};
-    fetch(SB.u,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','apikey':SB.k,'Prefer':'return=minimal'},body:JSON.stringify(body)})
-      .then(function(x){if(x.ok&&kind==='done'&&!st.ok){st.ok=true;save();if(steps[st.i].t==='res')render()}}).catch(function(){});
-  }catch(e){}
-}
+/* Test clos le 10/12/2026 : l'envoi des résultats est coupé. La page ne transmet plus rien, à personne. */
+function send(kind){}
 
 /* chronomètre : temps passé écran par écran, arrêté quand la page est masquée */
 var enter=Date.now(),running=true;
@@ -291,7 +279,7 @@ test:function(step){
   return top(step,'',false)+'<div class="body"><div class="wm">Else</div><div class="tag">Maquette de test</div>'+
   '<h1 class="q">Merci pour ton aide.</h1>'+
   '<p class="p">Tu vas tester le questionnaire d\'Else. L\'idéal : répondre comme si tu t\'inscrivais vraiment.</p>'+
-  '<p class="p m">Tes réponses sont envoyées automatiquement, sans ton nom.</p>'+
+  '<p class="p m">Le test est clos depuis le 10 décembre 2026. Cette page n\'envoie plus rien : tes réponses restent sur ton téléphone.</p>'+
   '<p class="fbq">Tu es…</p>'+seg('genre',['Une femme','Un homme'])+
   '<p class="fbq">Les applications de rencontres…</p>'+seg('apps',['J\'en utilise','J\'en ai utilisé','Jamais'])+
   '<div class="spacer"></div><button class="btn" data-act="next"'+(st.pro.genre&&st.pro.apps?'':' disabled')+'>Voir la maquette</button></div>';
@@ -393,8 +381,7 @@ res:function(step){
   return top(step,'',false)+'<div class="body"><div class="tag" style="margin-top:8px">Test — résumé</div>'+
   '<div class="num">'+esc(mmss(r.active))+'</div><p class="sub">Temps passé dans le questionnaire.</p>'+
   '<textarea class="res" readonly aria-label="Résumé du test">'+esc(r.text)+'</textarea>'+
-  (st.ok?'<p class="p m">Ton résumé a été envoyé. Tu n\'as rien d\'autre à faire. Merci.</p><div class="spacer"></div>'
-         :'<p class="p m">Copie ce résumé et envoie-le à la personne qui t\'a invité.</p><div class="spacer"></div><button class="btn" data-act="copy">Copier le résumé</button>')+
+  '<p class="p m">Le test est clos : ce résumé n\'est pas envoyé.</p><div class="spacer"></div><button class="btn" data-act="copy">Copier le résumé</button>'+
   '<button class="btn ghost" data-act="reset">Recommencer</button></div>';
 }
 };

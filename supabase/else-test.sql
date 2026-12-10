@@ -104,3 +104,12 @@ revoke all on public.test_resume_2 from anon, authenticated;
 --    set payload = jsonb_set(e.payload, '{ecrits}',
 --          coalesce((select jsonb_object_agg(k, v - 'txt') from jsonb_each(e.payload->'ecrits') as x(k, v)), '{}'::jsonb))
 --  where e.payload ? 'ecrits';
+
+-- ─────────────────────────────────────────────────────────────────────────────
+-- Clôture du test (10/12/2026) : plus aucun ajout possible depuis la page publique.
+-- Appliqué au projet « else-test » le 10/12/2026 (migration cloture_test_questionnaire).
+-- ─────────────────────────────────────────────────────────────────────────────
+drop policy if exists "ajout anonyme" on public.test_events;
+drop policy if exists "ajout anonyme" on public.test_events_2;
+revoke insert on public.test_events from anon;
+revoke insert on public.test_events_2 from anon;
